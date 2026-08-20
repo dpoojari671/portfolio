@@ -1,0 +1,133 @@
+:root {
+    --primary-accent: #4ADE80;
+    --primary-accent-hover: #22C55E;
+    --primary-accent-light: #86EFAC;
+    --primary-accent-glow: rgba(74, 222, 128, 0.4);
+    --secondary-accent: #10B981;
+    --secondary-accent-hover: #059669;
+    --emerald-gradient: linear-gradient(135deg, #4ADE80 0%, #10B981 100%);
+    --emerald-gradient-soft: linear-gradient(135deg, rgba(74, 222, 128, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #0F172A;
+    --bg-secondary: #1E293B;
+    --bg-tertiary: #334155;
+    --bg-card: rgba(30, 41, 59, 0.6);
+    --bg-card-hover: rgba(51, 65, 85, 0.7);
+    --bg-navbar: rgba(15, 23, 42, 0.85);
+    --bg-overlay: rgba(15, 23, 42, 0.7);
+    --bg-input: rgba(15, 23, 42, 0.6);
+    --text-primary: #F1F5F9;
+    --text-secondary: #CBD5E1;
+    --text-tertiary: #94A3B8;
+    --text-muted: #64748B;
+    --border-color: rgba(148, 163, 184, 0.15);
+    --border-color-hover: rgba(74, 222, 128, 0.3);
+    --shadow-card: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+    --shadow-card-hover: 0 20px 60px -10px rgba(0, 0, 0, 0.6), 0 0 30px -5px rgba(74, 222, 128, 0.2);
+    --shadow-glow: 0 0 40px rgba(74, 222, 128, 0.3);
+    --gradient-hero: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F172A 100%);
+    --gradient-section: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+    --gradient-divider: #0F172A;
+    --glass-bg: rgba(30, 41, 59, 0.45);
+    --glass-border: rgba(148, 163, 184, 0.12);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --skill-bar-bg: rgba(148, 163, 184, 0.15);
+    --timeline-line: rgba(74, 222, 128, 0.2);
+}
+
+[data-theme="light"] {
+    --bg-primary: #F8FAFC;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #F1F5F9;
+    --bg-card: rgba(255, 255, 255, 0.75);
+    --bg-card-hover: rgba(255, 255, 255, 0.95);
+    --bg-navbar: rgba(248, 250, 252, 0.9);
+    --bg-overlay: rgba(248, 250, 252, 0.85);
+    --bg-input: rgba(255, 255, 255, 0.8);
+    --text-primary: #0F172A;
+    --text-secondary: #334155;
+    --text-tertiary: #475569;
+    --text-muted: #64748B;
+    --border-color: rgba(15, 23, 42, 0.1);
+    --border-color-hover: rgba(74, 222, 128, 0.5);
+    --shadow-card: 0 10px 40px -10px rgba(15, 23, 42, 0.1);
+    --shadow-card-hover: 0 20px 60px -10px rgba(15, 23, 42, 0.15), 0 0 30px -5px rgba(74, 222, 128, 0.15);
+    --shadow-glow: 0 0 40px rgba(74, 222, 128, 0.2);
+    --gradient-hero: linear-gradient(135deg, #F8FAFC 0%, #ECFDF5 50%, #F8FAFC 100%);
+    --gradient-section: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+    --gradient-divider: #F8FAFC;
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.1);
+    --skill-bar-bg: rgba(15, 23, 42, 0.08);
+    --timeline-line: rgba(74, 222, 128, 0.3);
+}
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+::selection {
+    background-color: var(--primary-accent);
+    color: var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--emerald-gradient);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-accent-hover);
+}
+
+.text-accent {
+    background: var(--emerald-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+}
+
+.accent-dot {
+    color: var(--primary-accent);
+}
