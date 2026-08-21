@@ -112,7 +112,29 @@
     }
 }
 
-@media (max-width: 991px) {
+@media (max-width: 991.98px) {
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        overflow-x: hidden !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .row {
+        width: 100%;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .section-padding {
         padding: 70px 0;
     }
@@ -127,6 +149,34 @@
     
     .navbar {
         padding: 0.7rem 0;
+    }
+
+    .navbar .container {
+        position: relative;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 16px;
+    }
+
+    .navbar-brand {
+        position: fixed !important;
+        top: 10px;
+        right: 16px;
+        order: 3;
+        margin-right: 0;
+    }
+
+    .navbar-toggler {
+        order: 1;
+        display: block;
+        border: none;
+        padding: 0;
+        width: 24px;
+        height: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
     }
     
     .hero-section {
@@ -281,6 +331,8 @@
     
     .footer {
         padding: 60px 0 25px;
+        position: relative;
+        z-index: 1101;
     }
     
     .thank-you-section {
@@ -290,19 +342,13 @@
     .footer-socials {
         margin-bottom: 2rem;
     }
-    
-    .back-to-top {
-        width: 44px;
-        height: 44px;
-        bottom: 20px;
-        right: 20px;
-        border-radius: 12px;
-    }
-}
 
-@media (max-width: 991.98px) {
-    body {
-        overflow-x: hidden;
+    #scroll-to-top {
+        position: fixed !important;
+        right: 16px;
+        bottom: 16px;
+        width: 42px;
+        height: 42px;
     }
 
     .skills-grid {
@@ -327,34 +373,6 @@
         width: auto;
         flex-basis: auto;
         margin-bottom: 0 !important;
-    }
-
-    .navbar .container {
-        justify-content: space-between;
-        width: 100%;
-        max-width: 100%;
-        padding: 0 16px;
-    }
-
-    .navbar-brand {
-        position: absolute;
-        right: 16px;
-        top: 50%;
-        transform: translateY(-50%);
-        order: 3;
-        margin-right: 0;
-    }
-
-    .navbar-toggler {
-        order: 1;
-        display: block;
-        border: none;
-        padding: 0;
-        width: 24px;
-        height: 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
     }
 
     .toggler-bar {
@@ -391,7 +409,7 @@
         height: 100vh;
         width: clamp(180px, 35vw, 260px);
         background: var(--bg-secondary);
-        z-index: 1100;
+        z-index: 1102;
         transform: translateX(-100%);
         transition: transform 0.35s ease;
         display: flex;
@@ -855,22 +873,7 @@
     .footer-made-with {
         font-size: 0.78rem !important;
     }
-    
-    #scroll-to-top {
-        position: fixed;
-        right: 16px;
-        bottom: 16px;
-        width: 42px;
-        height: 42px;
-    }
 
-    .back-to-top {
-        width: 42px;
-        height: 42px;
-        bottom: 18px;
-        right: 18px;
-    }
-    
     .loader-initials {
         font-size: 4rem;
     }

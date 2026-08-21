@@ -3,7 +3,7 @@
 
     const THEME_STORAGE_KEY = 'dp-portfolio-theme';
     const root = document.documentElement;
-    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeToggleBtns = document.querySelectorAll('.theme-toggle');
 
     const getStoredTheme = () => {
         try {
@@ -45,16 +45,26 @@
         }
     };
 
+    const setAriaLabel = (theme) => {
+        themeToggleBtns.forEach(btn => {
+            btn.setAttribute(
+                'aria-label',
+                theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+            );
+        });
+    };
+
     const toggleTheme = () => {
         const currentTheme = root.getAttribute('data-theme') || 'dark';
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         applyTheme(newTheme);
         saveTheme(newTheme);
+        setAriaLabel(newTheme);
         
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         
-        if (themeToggleBtn) {
-            themeToggleBtn.animate(
+        themeToggleBtns.forEach(btn => {
+            btn.animate(
                 [
                     { transform: 'scale(1) rotate(0deg)' },
                     { transform: 'scale(1.15) rotate(180deg)' },
@@ -65,32 +75,19 @@
                     easing: 'cubic-bezier(0.4, 0, 0.2, 1)'
                 }
             );
-        }
+        });
     };
 
     const initTheme = () => {
         const initialTheme = getInitialTheme();
         applyTheme(initialTheme);
         saveTheme(initialTheme);
+        setAriaLabel(initialTheme);
 
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', toggleTheme);
-            themeToggleBtn.setAttribute(
-                'aria-label',
-                initialTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-            );
-        }
-
-        if (themeToggleBtn) {
-            themeToggleBtn.addEventListener('click', () => {
-                const theme = root.getAttribute('data-theme');
-                themeToggleBtn.setAttribute(
-                    'aria-label',
-                    theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-                );
-            });
-        }
-
+        themeToggleBtns.forEach(btn => {
+            btn.addEventListener('click', toggleTheme);
+        });
+        
         if (window.matchMedia) {
             const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
             const handleSystemChange = (e) => {
