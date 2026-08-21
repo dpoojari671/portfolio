@@ -301,6 +301,10 @@
 }
 
 @media (max-width: 991.98px) {
+    body {
+        overflow-x: hidden;
+    }
+
     .skills-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -327,10 +331,17 @@
 
     .navbar .container {
         justify-content: space-between;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 16px;
     }
 
     .navbar-brand {
-        order: 2;
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        order: 3;
         margin-right: 0;
     }
 
@@ -481,6 +492,13 @@
 }
 
 @media (max-width: 767px) {
+    .hero-container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
     .certificates-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
@@ -838,6 +856,14 @@
         font-size: 0.78rem !important;
     }
     
+    #scroll-to-top {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        width: 42px;
+        height: 42px;
+    }
+
     .back-to-top {
         width: 42px;
         height: 42px;
@@ -851,6 +877,43 @@
     
     .loader-bar {
         width: 160px;
+    }
+}
+
+@media (max-width: 430px) {
+    .skill-category-card {
+        padding: 1rem;
+    }
+
+    .skill-category-header {
+        gap: 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .category-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+    }
+
+    .skill-category-header h3 {
+        font-size: 0.9rem;
+    }
+
+    .skill-item {
+        margin-bottom: 0.6rem;
+    }
+
+    .skill-name {
+        font-size: 0.8rem;
+    }
+
+    .skill-percent {
+        font-size: 0.7rem;
+    }
+
+    .progress-bar {
+        height: 6px;
     }
 }
 
@@ -948,13 +1011,25 @@
         height: 42px;
         font-size: 1.05rem;
     }
+
+    .skill-category-header h3 {
+        font-size: 1rem;
+    }
     
+    .skill-item {
+        margin-bottom: 0.8rem;
+    }
+
     .skill-name {
         font-size: 0.88rem;
     }
     
     .skill-percent {
         font-size: 0.75rem;
+    }
+
+    .progress-bar {
+        height: 7px;
     }
     
     .project-body {
